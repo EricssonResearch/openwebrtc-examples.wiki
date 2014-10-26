@@ -37,9 +37,10 @@ OpenWebRTC currently only supports 32-bit iOS apps. You therefore need to remove
 ![Architectures](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_archs.png)
 
 ##2.3 Adding OpenWebRTC
-Open the `openwebrtc` folder and drag the `out` and `openwebrtc-deps-armv7-ios` folders in to your project:
+Open your `openwebrtc` folder and drag the `out` and `openwebrtc-deps-armv7-ios` folders in to your project:
 
 ![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_drag_owr.png)
 
-Done. Now you should have everything in place.
+Done. Now you should have everything in place, try building the project.
+
 # Step 3. Native or Hybrid?
