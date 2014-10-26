@@ -42,6 +42,21 @@ Open your `openwebrtc` folder and drag the `out` and `openwebrtc-deps-armv7-ios`
 
 ![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_drag_owr.png)
 
-Done. Now you should have everything in place, try building the project.
+##2.4 Fixing paths
+####1. Change "Header Search Paths" to:
+
+* `$(SRCROOT)/../../../openwebrtc/openwebrtc-deps-armv7-ios/include` **(recursive)**
+* `$(SRCROOT)/../../../openwebrtc/out/arm-apple-darwin10/include` **(recursive)**
+
+**Note.** The relative path (/../../../) may vary depending on where your `openwebrtc` folder is. 
+
+![Fixing paths](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_paths.png)
+
+####2. Change "Library Search Paths" to:
+
+* `$(SRCROOT)/../../../openwebrtc/openwebrtc-deps-armv7-ios/lib` **(recursive)**
+* `$(SRCROOT)/../../../openwebrtc/out/arm-apple-darwin10/lib` **(recursive)**
+
+*Done*. Now you should have everything in place, try building the project.
 
 # Step 3. Native or Hybrid?
