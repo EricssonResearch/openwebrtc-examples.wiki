@@ -6,11 +6,11 @@ This page shows how to get started developing iOS apps for OpenWebRTC. There are
 
 The remainder of this page will focus on *native* and *hybrid* apps. If you are developing a web app for Bowser, or have an existing WebRTC web app that you want to run in Bowser, please go to the [Developing for Bowser](https://github.com/EricssonResearch/bowser/wiki/Developing-for-Bowser) page.
 
-# Step 1. Building OpenWebRTC
+#Step 1. Building OpenWebRTC
 Before you can add OpenWebRTC to your Xcode project, you need to [build it](https://github.com/EricssonResearch/openwebrtc/wiki/Building-OpenWebRTC).
 
-# Step 2. Adding OpenWebRTC to your project
-## 2.1 Adding framework dependencies
+#Step 2. Adding OpenWebRTC to your project
+##2.1 Adding framework dependencies
 The following Frameworks needs to be added to your project:
 * CoreMedia.framework
 * AssetsLibrary.framework
@@ -29,7 +29,7 @@ Apart from the Frameworks you need to also add the following dynamic libs:
 * `libresolv.dylib`
 * `libc++.dylib`
 
-2.2 32-bit architecture
+##2.2 32-bit architecture
 OpenWebRTC currently only supports 32-bit iOS apps. You therefore need to remove *armv7s* and *arm64* and change Architectures to `$(ARCHS_STANDARD_32_BIT)`:
 
 
