@@ -29,8 +29,17 @@ Apart from the Frameworks you need to also add the following dynamic libs:
 * `libresolv.dylib`
 * `libc++.dylib`
 
+This is easiest done by going to Build Phases and clicking the +:
+![Adding frameworks](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_add_fws.png)
+
 ##2.2 Only 32-bit architecture
 OpenWebRTC currently only supports 32-bit iOS apps. You therefore need to remove *armv7s* and *arm64* and change Architectures to `$(ARCHS_STANDARD_32_BIT)`:
 ![Architectures](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_archs.png)
 
+##2.3 Adding OpenWebRTC
+Open the `openwebrtc` folder and drag the `out` and `openwebrtc-deps-armv7-ios` folders in to your project:
+
+![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_drag_owr.png)
+
+Done. Now you should have everything in place.
 # Step 3. Native or Hybrid?
