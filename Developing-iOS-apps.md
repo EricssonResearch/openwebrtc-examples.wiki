@@ -2,7 +2,7 @@ This page shows how to get started developing iOS apps for OpenWebRTC. There are
 
 * **Native** - Low-level apps that use the OpenWebRTC C API.
 * **Hybrid** - Apps that use a combination of native code (Objective-C or Swift) and HTML/JavaScript running in web views.
-* **Web** - Web apps use the [WebRTC](http://www.w3.org/2011/04/webrtc/) JavaScript API. These apps can run in [Bowser](https://github.com/EricssonResearch/bowser) and other WebRTC enabled browsers.
+* **Web** - Web apps that use [WebRTC](http://www.w3.org/2011/04/webrtc/) JavaScript API. These apps can run in [Bowser](https://github.com/EricssonResearch/bowser) and other WebRTC enabled browsers.
 
 The remainder of this page will focus on *native* and *hybrid* apps. If you are developing a web app for Bowser, or have an existing WebRTC web app that you want to run in Bowser, please go to the [Developing for Bowser](https://github.com/EricssonResearch/bowser/wiki/Developing-for-Bowser) page.
 
@@ -10,8 +10,8 @@ The remainder of this page will focus on *native* and *hybrid* apps. If you are 
 Before you can add OpenWebRTC to your Xcode project, you need to [build it](https://github.com/EricssonResearch/openwebrtc/wiki/Building-OpenWebRTC).
 
 # Step 2. Adding OpenWebRTC to your project
-## Adding framework dependencies
-The following `Framework`'s needs to be added to your project:
+## 2.1 Adding framework dependencies
+The following Frameworks needs to be added to your project:
 * CoreMedia.framework
 * AssetsLibrary.framework
 * AudioToolbox.framework
@@ -23,5 +23,14 @@ The following `Framework`'s needs to be added to your project:
 * QuartzCore.framework
 * GLKit.framework
 * VideoToolbox.framework
+
+Apart from the Frameworks you need to also add the following dynamic libs:
+* `libiconv.dylib`
+* `libresolv.dylib`
+* `libc++.dylib`
+
+2.2 32-bit architecture
+OpenWebRTC currently only supports 32-bit iOS apps. You therefore need to remove *armv7s* and *arm64* and change Architectures to `$(ARCHS_STANDARD_32_BIT)`:
+
 
 # Step 3. Native or Hybrid?
