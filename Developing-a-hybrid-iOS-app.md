@@ -1,4 +1,15 @@
 *If you haven't read [Developing iOS apps](Developing-iOS-apps) you should read that first.*
 
 Hybrid applications are built using a combination of native code (Objective-C or Swift) and JavaScript/HTML. The JavaScript/HTML runs in a web view, which is either visible or not.
- 
+
+In this tutorial we will show you how to build a hybrid WebRTC iOS app called *SimpleDemo* that connects to [http://demo.openwebrtc.io](http://demo.openwebrtc.io). Signalling and other WebRTC logic is run in a hidden `WKWebView` and app UI, including video rendering, is implemented in native Objective-C code. The app uses the [OpenWebRTC Helper classes](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios/OwrHelpers) to reduce the amount of code we need to write. The source code for the application is available [here](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios/SimpleDemo).
+
+We will go through the following steps:
+
+1. Create a new single-view application i Xcode.
+2. Add the helper classes.
+3. Setup needed UI elements in Interface Builder and wire up the `IBOutlets`.
+4. Load `http://demo.openwebrtc.io` in the `WKWebView`.
+5. Connect user input to JavaScript method calls.
+
+![IB](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_simpledemo_ib.png)
