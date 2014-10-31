@@ -6,10 +6,19 @@ In this tutorial we will show you how to build a hybrid WebRTC iOS app called *S
 
 We will go through the following steps:
 
-1. Create a new single-view application i Xcode.
-2. Add the helper classes.
-3. Setup needed UI elements in Interface Builder and wire up the `IBOutlets`.
-4. Load `http://demo.openwebrtc.io` in the `WKWebView`.
-5. Connect user input to JavaScript method calls.
+##1. Create a new single-view application i Xcode
+You know how to do this. In this tutorial we use Objective-C.
+##2. Add the helper classes
+Drag the following folder in to your project (do not Copy):
+```
+openwebrtc-examples/ios/OwrHelpers
+```
+Files are found [here](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios).
+
+##3. Setup needed UI in Interface Builder
+The app uses two `GLKView` views for displaying the remote- and self-view videos, a number of `UIBarButtonItem` buttons for joining and starting/stopping and `UISlider` for selecting a *room* to enter. `IBOutlets`.
 
 ![IB](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_simpledemo_ib.png)
+
+##4. Connect user input to JavaScript method calls.
+##5. Load `http://demo.openwebrtc.io` in the `WKWebView`.
