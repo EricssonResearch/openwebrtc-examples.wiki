@@ -13,12 +13,32 @@ Drag the following folder in to your project (do not Copy):
 ```
 openwebrtc-examples/ios/OwrHelpers
 ```
-Files are found [here](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios).
+Files are found [here](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios). One thing that the helpers methods do is set up a `WKWebView` where the WebRTC logic will run. It is up to your application to determine if the web view should be visible or not. In this example we want the view to be visible:
+```
+self.browserView.hidden = NO;
+```
 
 ##3. Setup needed UI in Interface Builder
-The app uses two `GLKView` views for displaying the remote- and self-view videos, a number of `UIBarButtonItem` buttons for joining and starting/stopping and `UISlider` for selecting a *room* to enter. `IBOutlets`.
+The app uses two `GLKView` views for displaying the remote- and self-view videos, a number of `UIBarButtonItem` buttons for joining and starting/stopping and `UISlider` for selecting a *room* to enter.
+
+`IBOutlets`.
 
 ![IB](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_simpledemo_ib.png)
 
-##4. Connect user input to JavaScript method calls.
-##5. Load `http://demo.openwebrtc.io` in the `WKWebView`.
+##4. Create a `WKWebView`
+Interface Builder currently does not allow you to add a 
+
+##5. Connect user input to JavaScript method calls.
+##6. Load `http://demo.openwebrtc.io` in the `WKWebView`.
+```
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    [self.navigationController setToolbarHidden:NO animated:NO];
+
+    joinButton.enabled = callButton.enabled = hangupButton.enabled = NO;
+
+    [self loadRequestWithURL:@"http://demo.openwebrtc.io"];
+    self.browserView.hidden = NO;
+}
+```
