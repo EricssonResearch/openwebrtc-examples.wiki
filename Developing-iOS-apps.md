@@ -60,3 +60,5 @@ Open your `openwebrtc` folder and drag the `out` and `openwebrtc-deps-armv7-ios`
 *Done*. Now you should have everything in place, try building the project.
 
 # Step 3. Native or Hybrid?
+* [Developing a hybrid iOS app](https://github.com/EricssonResearch/openwebrtc-examples/wiki/Developing-a-hybrid-iOS-app)
+* Native example coming...
