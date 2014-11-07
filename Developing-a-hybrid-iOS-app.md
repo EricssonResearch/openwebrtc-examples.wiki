@@ -62,15 +62,15 @@ It is time to load the web app:
 ```
 
 ##6. Connect user input to JavaScript method calls
+In this example application we use native UI elements and connect user input to JavaScript code injection. For example:
 ```
-- (void)viewDidLoad
+- (IBAction)joinButtonTapped:(id)sender
 {
-    [super viewDidLoad];
-    [self.navigationController setToolbarHidden:NO animated:NO];
-
-    joinButton.enabled = callButton.enabled = hangupButton.enabled = NO;
-
-    [self loadRequestWithURL:@"http://demo.openwebrtc.io"];
-    self.browserView.hidden = NO;
+    int room = [roomSlider value];
+    NSString *js = [NSString stringWithFormat:@"document.getElementById('session_txt').value='%d';document.getElementById('join_but').click();", room];
+    [self.browserView evaluateJavaScript:js completionHandler:nil];
 }
 ```
+
+##7. Native video rendering
+The video will currently be rendered inside the `OpenWebRTCWebView`. We are working on adding support for native `OpenGL` based video rendering.
