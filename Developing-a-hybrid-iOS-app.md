@@ -2,9 +2,9 @@
 
 Hybrid applications are built using a combination of native code (Objective-C or Swift) and JavaScript/HTML. The JavaScript/HTML runs in a web view, which is either visible or not.
 
-In this tutorial we will show you how to build a hybrid WebRTC iOS app called *SimpleDemo* that connects to [http://demo.openwebrtc.io](http://demo.openwebrtc.io). Signalling and other WebRTC logic is run in a hidden `WKWebView` and app UI, including video rendering, is implemented in native Objective-C code. The app uses the [OpenWebRTC Helper classes](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios/OwrHelpers) to reduce the amount of code we need to write. The source code for the application is available [here](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios/SimpleDemo).
+In this tutorial we will show you how to build a hybrid WebRTC iOS app called *SimpleDemo* that connects to [http://demo.openwebrtc.io](http://demo.openwebrtc.io). Signalling and other WebRTC logic is run in a hidden `WKWebView` and app UI, including video rendering, is implemented in native Objective-C code. The app uses the [OpenWebRTC Helper classes](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios/OwrHelpers) to reduce the amount of code we need to write. 
 
-We will go through the following steps:
+The source code for the application is available [here](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios/SimpleDemo). Let's get started.
 
 ##1. Create a new single-view application i Xcode
 You know how to do this. In this tutorial we use Objective-C.
@@ -17,19 +17,51 @@ Files are found [here](https://github.com/EricssonResearch/openwebrtc-examples/t
 ```
 self.browserView.hidden = NO;
 ```
+In the `AppDelegate` we need to initialise OpenWebRTC:
+```
+@implementation SimpleDemoAppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    [OpenWebRTCViewController initOpenWebRTC];
+    return YES;
+}
+
+@end
+```
 
 ##3. Setup needed UI in Interface Builder
-The app uses two `GLKView` views for displaying the remote- and self-view videos, a number of `UIBarButtonItem` buttons for joining and starting/stopping and `UISlider` for selecting a *room* to enter.
-
-`IBOutlets`.
+The app uses two `GLKView` views for displaying the remote- and self-view videos, a number of `UIBarButtonItem` buttons for joining and starting/stopping and `UISlider` for selecting a *room* to enter. Our `SimpleDemoViewController` extends the helper class `OpenWebRTCViewController`, where the two `GLKView IBOutlets` are defined.
 
 ![IB](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_simpledemo_ib.png)
 
-##4. Create a `WKWebView`
-Interface Builder currently does not allow you to add a 
+The following `IBActions` needs to be connected:
+```
+- (IBAction)joinButtonTapped:(id)sender;
+- (IBAction)callButtonTapped:(id)sender;
+- (IBAction)hangupButtonTapped:(id)sender;
+- (IBAction)sliderValueChanged:(UISlider *)sender;
+```
 
-##5. Connect user input to JavaScript method calls.
-##6. Load `http://demo.openwebrtc.io` in the `WKWebView`.
+##4. The role of `OpenWebRTCWebView` and `WKWebView`
+`OpenWebRTCWebView` from the helper classes extends `WKWebView`. Interface Builder currently does not allow you to add a `WKWebView` so it needs to be created in code. This is done in the `OpenWebRTCViewController` helper class, so unless you want to change the behaviour you do not need to do anything:
+```
+self.browserView = [[OpenWebRTCWebView alloc] initWithFrame:self.view.frame];
+[self.view addSubview:self.browserView];
+```
+The `WKWebView`, instance named `self.browserView`, is where the WebRTC logic runs. 
+
+##5. Load `http://demo.openwebrtc.io`
+It is time to load the web app:
+```
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    [self loadRequestWithURL:@"http://demo.openwebrtc.io"];
+}
+```
+
+##6. Connect user input to JavaScript method calls
 ```
 - (void)viewDidLoad
 {
