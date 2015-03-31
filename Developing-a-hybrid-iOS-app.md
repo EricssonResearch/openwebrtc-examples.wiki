@@ -31,7 +31,7 @@ In the `AppDelegate` we need to initialise OpenWebRTC:
 ```
 
 ##3. Setup needed UI in Interface Builder
-The app uses two `GLKView` views for displaying the remote- and self-view videos, a number of `UIBarButtonItem` buttons for joining and starting/stopping and `UISlider` for selecting a *room* to enter. Our `SimpleDemoViewController` extends the helper class `OpenWebRTCViewController`, where the two `GLKView IBOutlets` are defined.
+The app uses two `OpenWebRTCVideoView` views for displaying the remote- and self-view videos, a number of `UIBarButtonItem` buttons for joining and starting/stopping and `UISlider` for selecting a *room* to enter. Our `SimpleDemoViewController` extends the helper class `OpenWebRTCViewController`, where the two `OpenWebRTCVideoView IBOutlets` are defined.
 
 ![IB](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_simpledemo_ib.png)
 
