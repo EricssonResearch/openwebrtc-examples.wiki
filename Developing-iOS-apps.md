@@ -31,7 +31,7 @@ This is easiest done by going to Build Phases and clicking the +:
 ![Adding frameworks](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_add_fws.png)
 
 ##2.3 Adding OpenWebRTC
-Install the OpenWebRTC iOS framework using `` and then drag and drop `OpenWebRTC.framework` from `~/Library/Developer/OpenWebRTC/iPhone.sdk/`:
+Install the OpenWebRTC iOS framework using `openwebrtc-devel-0.1.0-ios-universal.pkg` and then drag and drop `OpenWebRTC.framework` from `~/Library/Developer/OpenWebRTC/iPhone.sdk/`:
 
 ![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_drag_owr.png)
 
