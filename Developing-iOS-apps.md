@@ -14,41 +14,31 @@ Before you can add OpenWebRTC to your Xcode project, you need to [build it](http
 ##2.1 Adding framework dependencies
 The following Frameworks needs to be added to your project:
 * CoreMedia.framework
+* CoreAudio.framework
+* CoreVideo.framework
 * AssetsLibrary.framework
 * AudioToolbox.framework
-* AVFoundation.framework
-* CoreAudio.framework
-* CoreGraphics.framework
-* CoreVideo.framework
-* JavaScriptCore.framework
-* QuartzCore.framework
-* GLKit.framework
 * VideoToolbox.framework
+* AVFoundation.framework
+* JavaScriptCore.framework
+* OpenGLES.framework
 
 Apart from the Frameworks you need to also add the following dynamic libs:
-* `libiconv.dylib`
 * `libresolv.dylib`
 * `libc++.dylib`
 
 This is easiest done by going to Build Phases and clicking the +:
 ![Adding frameworks](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_add_fws.png)
 
-##2.2 Only 32-bit architecture
-OpenWebRTC currently only supports 32-bit iOS apps. You therefore need to remove *armv7s* and *arm64* and change Architectures to `$(ARCHS_STANDARD_32_BIT)`:
-![Architectures](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_archs.png)
-
 ##2.3 Adding OpenWebRTC
-Open your `openwebrtc` folder and drag the `out` and `openwebrtc-deps-armv7-ios` folders in to your project:
+Install the OpenWebRTC iOS framework using `` and then drag and drop `OpenWebRTC.framework` from `~/Library/Developer/OpenWebRTC/iPhone.sdk/`:
 
 ![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_drag_owr.png)
 
 ##2.4 Fixing paths
 ####1. Change "Header Search Paths" to:
 
-* `$(SRCROOT)/../../../openwebrtc/openwebrtc-deps-armv7-ios/include` **(recursive)**
-* `$(SRCROOT)/../../../openwebrtc/out/arm-apple-darwin10/include` **(recursive)**
-
-**Note.** The relative path (/../../../) may vary depending on where your `openwebrtc` folder is. 
+* `$(USER_LIBRARY_DIR)/Developer/OpenWebRTC/iPhone.sdk/Headers` **(recursive)**
 
 ![Fixing paths](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_paths.png)
 
