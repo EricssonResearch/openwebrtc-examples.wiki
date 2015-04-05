@@ -45,13 +45,8 @@ Install the OpenWebRTC iOS framework using `openwebrtc-devel-0.1.0-ios-universal
 
 ![Fixing paths](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_paths.png)
 
-####2. Change "Library Search Paths" to:
-
-* `$(SRCROOT)/../../../openwebrtc/openwebrtc-deps-armv7-ios/lib` **(recursive)**
-* `$(SRCROOT)/../../../openwebrtc/out/arm-apple-darwin10/lib` **(recursive)**
-
 *Done*. Now you should have everything in place, try building the project.
 
 # Step 3. Native or Hybrid?
+* [Developing a native iOS app](https://github.com/EricssonResearch/openwebrtc-examples/wiki/Developing-a-native-iOS-app)
 * [Developing a hybrid iOS app](https://github.com/EricssonResearch/openwebrtc-examples/wiki/Developing-a-hybrid-iOS-app)
-* Native example coming...
