@@ -7,14 +7,28 @@ If you are developing a pure web app for [Bowser](https://github.com/EricssonRes
 
 The remainder of this page will focus on *native* and *hybrid* app development.
 
-#Step 1. OpenWebRTC.framework
-OpenWebRTC is added to your project by the `OpenWebRTC.framework`. Depending on your preference there are several ways to get the framework:
-* Install the [OpenWebRTC SDK](https://github.com/EricssonResearch/openwebrtc-ios-sdk) using CocoaPods
+#Alternative 1. Installation using CocoaPods
+The simplest way to install OpenWebRTC is through the [OpenWebRTC SDK](https://github.com/EricssonResearch/openwebrtc-ios-sdk) using CocoaPods.
+
+#Alternative 2. Manually adding OpenWebRTC to your project
+##2.1 OpenWebRTC.framework
+OpenWebRTC can be manually added to your project using `OpenWebRTC.framework`. Depending on your preference there are two ways to get the framework:
 * Download an official release (coming soon)
 * [Build OpenWebRTC](https://github.com/EricssonResearch/openwebrtc/wiki/Building-OpenWebRTC) yourself. This is needed if you want to modify OpenWebRTC.
 
-#Step 2. Adding OpenWebRTC to your project
-##2.1 Adding framework dependencies
+##2.2 Adding OpenWebRTC
+Drag and drop `OpenWebRTC.framework` from `~/Library/Developer/OpenWebRTC/iPhone.sdk/`:
+
+![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_drag_owr.png)
+
+##2.3 Fixing paths
+####1. Change "Header Search Paths" to:
+
+* `$(USER_LIBRARY_DIR)/Developer/OpenWebRTC/iPhone.sdk/Headers` **(recursive)**
+
+![Fixing paths](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_paths.png)
+
+##2.4 Adding dependencies
 The following Frameworks needs to be added to your project:
 * CoreMedia.framework
 * CoreAudio.framework
@@ -32,18 +46,6 @@ Apart from the Frameworks you need to also add the following dynamic libs:
 
 This is easiest done by going to Build Phases and clicking the +:
 ![Adding frameworks](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_add_fws.png)
-
-##2.3 Adding OpenWebRTC
-Install the OpenWebRTC iOS framework using `openwebrtc-devel-0.1.0-ios-universal.pkg` and then drag and drop `OpenWebRTC.framework` from `~/Library/Developer/OpenWebRTC/iPhone.sdk/`:
-
-![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_drag_owr.png)
-
-##2.4 Fixing paths
-####1. Change "Header Search Paths" to:
-
-* `$(USER_LIBRARY_DIR)/Developer/OpenWebRTC/iPhone.sdk/Headers` **(recursive)**
-
-![Fixing paths](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_paths.png)
 
 *Done*. Now you should have everything in place, try building the project.
 
