@@ -8,7 +8,7 @@ If you are developing a pure web app for [Bowser](https://github.com/EricssonRes
 The remainder of this page will focus on *native* and *hybrid* app development.
 
 #Alternative 1. CocoaPods
-The simplest way to install OpenWebRTC is through the [OpenWebRTC SDK](https://github.com/EricssonResearch/openwebrtc-ios-sdk) using CocoaPods.
+The simplest way to install OpenWebRTC is through the [OpenWebRTC SDK](https://github.com/EricssonResearch/openwebrtc-ios-sdk) using [CocoaPods](http://cocoapods.org).
 
 #Alternative 2. Manual installation
 ##2.1 OpenWebRTC.framework
