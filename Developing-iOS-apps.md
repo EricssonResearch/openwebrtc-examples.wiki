@@ -7,8 +7,11 @@ If you are developing a pure web app for [Bowser](https://github.com/EricssonRes
 
 The remainder of this page will focus on *native* and *hybrid* app development.
 
-#Step 1. Building OpenWebRTC
-Before you can add OpenWebRTC to your Xcode project, you need to [build it](https://github.com/EricssonResearch/openwebrtc/wiki/Building-OpenWebRTC).
+#Step 1. OpenWebRTC.framework
+OpenWebRTC is added to your project by the `OpenWebRTC.framework`. Depending on your preference there are several ways to get the framework:
+* Install the [OpenWebRTC SDK](https://github.com/EricssonResearch/openwebrtc-ios-sdk) using CocoaPods
+* Download an official release (coming soon)
+* [Build OpenWebRTC](https://github.com/EricssonResearch/openwebrtc/wiki/Building-OpenWebRTC) yourself. This is needed if you want to modify OpenWebRTC.
 
 #Step 2. Adding OpenWebRTC to your project
 ##2.1 Adding framework dependencies
