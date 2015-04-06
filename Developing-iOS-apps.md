@@ -8,7 +8,7 @@ If you are developing a pure web app for [Bowser](https://github.com/EricssonRes
 The remainder of this page will focus on *native* and *hybrid* app development.
 
 #Alternative 1. CocoaPods
-The simplest way to install OpenWebRTC is through the [OpenWebRTC SDK](https://github.com/EricssonResearch/openwebrtc-ios-sdk) using [CocoaPods](http://cocoapods.org).
+The simplest, and recommended, way to install OpenWebRTC is through the [OpenWebRTC SDK](https://github.com/EricssonResearch/openwebrtc-ios-sdk) using [CocoaPods](http://cocoapods.org).
 
 #Alternative 2. Manual installation
 ##2.1 Getting the framework
@@ -17,9 +17,9 @@ OpenWebRTC can be manually added to your project using `OpenWebRTC.framework`. D
 * [Build OpenWebRTC](https://github.com/EricssonResearch/openwebrtc/wiki/Building-OpenWebRTC) yourself. This is needed if you want to modify OpenWebRTC.
 
 ##2.2 Adding OpenWebRTC
-Drag and drop `OpenWebRTC.framework` from `~/Library/Developer/OpenWebRTC/iPhone.sdk/`:
+Drag and drop `OpenWebRTC.framework` from where it is located on disk. If you have built OpenWebRTC yourself it can be found in `~/Library/Developer/OpenWebRTC/iPhone.sdk/`:
 
-![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_drag_owr.png)
+![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/add_framework.png)
 
 ##2.3 Fixing paths
 ####1. Change "Header Search Paths" to:
