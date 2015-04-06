@@ -22,9 +22,10 @@ Drag and drop `OpenWebRTC.framework` from where it is located on disk. If you ha
 ![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/add_framework.png)
 
 ##2.3 Fixing paths
-####1. Change "Header Search Paths" to:
+###Change "Header Search Paths":
+You need to manually point out the paths for the Headers in the framework. This is done in your project Build Settings, e.g.:
 
-* `$(USER_LIBRARY_DIR)/Developer/OpenWebRTC/iPhone.sdk/OpenWebRTC.framework/Headers` **(recursive)**
+* `~/Library/Developer/OpenWebRTC/iPhone.sdk/OpenWebRTC.framework/Headers` **(recursive)**
 
 ![Fixing paths](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_paths.png)
 
@@ -50,5 +51,6 @@ This is easiest done by going to Build Phases and clicking the +:
 *Done*. Now you should have everything in place, try building the project.
 
 # Step 3. Native or Hybrid?
+Follow these guides for the next step:
 * [Developing a native iOS app](https://github.com/EricssonResearch/openwebrtc-examples/wiki/Developing-a-native-iOS-app)
 * [Developing a hybrid iOS app](https://github.com/EricssonResearch/openwebrtc-examples/wiki/Developing-a-hybrid-iOS-app)
