@@ -16,7 +16,7 @@ Clone the [OpenWebRTC iOS SDK](https://github.com/EricssonResearch/openwebrtc-io
 ##3. Create a new Xcode project
 You know what to do.
 
-##4. Create the Podfile and install
+##4. Create the Podfile and install it
 Create a Podfile and put it in the same folder as your `.xcproject` file:
 ```
 platform :ios, '8.0'
@@ -44,3 +44,6 @@ For example:
     }
 }
 ```
+
+##6. Set up video views
+![Drag owr](https://github.com/EricssonResearch/openwebrtc-examples/blob/master/screenshots/ios_nativedemo_ib.png)
