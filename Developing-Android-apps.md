@@ -8,7 +8,7 @@ Before you can add OpenWebRTC to your Android Studio project, you need to [build
 
 # Step 2. Adding OpenWebRTC to your project
 ## 2.1 Selecting the needed .jar files
-Once OpenWebRTC has been built, you will find `openwebrtc.jar` and `openwebrtc_bridge.jar` inside `openwebrtc/out/arm-linux-androideabi/jar/`. `openwebrtc.jar` contains the base OpenWebRTC library, this is all you need if you want to create a native application. `openwebrtc_bridge.jar` contains the OpenWebRTC javascript bridge, which will enable you to use the WebRTC API inside Android WebViews. If you are developing a hybrid app, you will need both `openwebrtc.jar` and `openwebrtc_bridge.jar`.
+Once OpenWebRTC has been built, you will find `openwebrtc.jar` and `openwebrtc_bridge.jar` inside `cerbero/dist/android_armv7/lib/jni`. `openwebrtc.jar` contains the base OpenWebRTC library, this is all you need if you want to create a native application. `openwebrtc_bridge.jar` contains the OpenWebRTC javascript bridge, which will enable you to use the WebRTC API inside Android WebViews. If you are developing a hybrid app, you will need both `openwebrtc.jar` and `openwebrtc_bridge.jar`.
 
 ## 2.2 Adding the libraries to your project
 Copy or symlink the required .jar files to your `app/libs/`folder inside your Android Studio project. Then add `compile files('libs/<name>')` for each .jar to you dependencies block inside `app/build.gradle`, e.g.
@@ -22,7 +22,7 @@ dependencies {
 If you have another dependency in your project that includes libs with a different abi than OpenWebRTC is built for (armeabi), the OpenWebRTC libs might not get copied properly when your app is installed on a device. This can be solved by adding the following to the config inside the android block in `app/build.gradle`:
 ```
 ndk {
-    abiFilter "armeabi"
+    abiFilter "armeabi-v7a"
 }
 ```
 e.g.
@@ -50,4 +50,4 @@ Before you can use OpenWebRTC in your app, it needs to be initialized. If you ar
 * [Native example that connects to ](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/android/NativeCall)[demo.openwebrtc.io](http://demo.openwebrtc.io:38080/)
 
 ## 3.3 Documentation
-Once OpenWebRTC has been built for Android, the documentation can be found in `openwebrtc/out/arm-linux-androideabi/share/javadoc/openwebrtc`
+Once OpenWebRTC has been built for Android, the documentation can be found in `cerbero/dist/android_armv7/share/javadoc/openwebrtc`
