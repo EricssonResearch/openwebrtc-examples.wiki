@@ -2,7 +2,7 @@
 
 Hybrid applications are built using a combination of native code (Objective-C or Swift) and JavaScript/HTML. The JavaScript/HTML runs in a web view, which is either visible or not.
 
-In this tutorial we will show you how to build a hybrid WebRTC iOS app called *SimpleDemo* that connects to [http://demo.openwebrtc.io](http://demo.openwebrtc.io). Signalling and other WebRTC logic is run in a hidden `WKWebView` and app UI, including video rendering, is implemented in native Objective-C code. The app uses the [OpenWebRTC Helper classes](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios/OwrHelpers) to reduce the amount of code we need to write. 
+In this tutorial we will show you how to build a hybrid WebRTC iOS app called *SimpleDemo* that connects to [http://demo.openwebrtc.org](http://demo.openwebrtc.org). Signalling and other WebRTC logic is run in a hidden `WKWebView` and app UI, including video rendering, is implemented in native Objective-C code. The app uses the [OpenWebRTC Helper classes](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios/OwrHelpers) to reduce the amount of code we need to write. 
 
 The source code for the application is available [here](https://github.com/EricssonResearch/openwebrtc-examples/tree/master/ios/SimpleDemo). Let's get started.
 
